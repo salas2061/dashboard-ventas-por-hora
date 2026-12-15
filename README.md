@@ -18,10 +18,10 @@ Si existe `VENTAS_HORA.csv` junto a `app.py` se usa ese archivo; si no, `datos/v
 
 ## Producción en Render
 1. Render → **New → Blueprint** y elegir este repositorio (usa `render.yaml`).
-2. Cuando lo pida, definir `APP_PASSWORD` (contraseña de acceso al dashboard). Sin ella la app no se muestra.
+2. El dashboard abre directo, sin contraseña. Para protegerlo, definir la variable `APP_PASSWORD` en Render (Environment).
 3. El build instala dependencias y prepara los datos (`scripts/preparar.py`); el arranque es rápido.
 
-Variables de entorno: `APP_PASSWORD` (obligatoria en producción), `DASH_PRODUCCION=1` (ya definida en `render.yaml`).
+Variables de entorno: `APP_PASSWORD` (opcional: si existe, la app pide esa contraseña), `DASH_PRODUCCION=1` (ya definida en `render.yaml`).
 
 ## Actualizar los datos
 Con el CSV completo en la carpeta: `python scripts/compactar.py` (genera `datos/ventas.parquet`), luego commit y push.

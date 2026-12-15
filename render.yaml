@@ -13,5 +13,3 @@ services:
         value: 3.12.7
       - key: DASH_PRODUCCION
         value: "1"
-      - key: APP_PASSWORD
-        sync: false

@@ -27,11 +27,8 @@ ui.estilos()
 
 
 def acceso():
-    """Contraseña única cuando el servidor define APP_PASSWORD. En producción es obligatoria."""
+    """Contraseña opcional: solo se pide si el servidor define la variable APP_PASSWORD. Sin ella, acceso directo."""
     clave = os.environ.get("APP_PASSWORD", "")
-    if os.environ.get("DASH_PRODUCCION") and not clave:
-        st.error("Falta configurar la variable de entorno APP_PASSWORD en el servidor. Por seguridad la app no se muestra.")
-        st.stop()
     if not clave or st.session_state.get("_acceso"):
         return
     st.markdown('<div class="marca" style="max-width:420px;margin:12vh auto 0">BBVA<small>Estrategia de canales · Ventas por hora</small></div>',
