@@ -1,0 +1,28 @@
+V4.0
+  Correcciones
+  - O1  Código 706 identificado como código genérico, con opción para excluirlo.
+  - O2  Campos vacíos del catálogo: "Sin dato" (antes "Sin catálogo").
+  - O3  División SAN MARTIN unificada.
+  - O4  Vistas faltantes completadas en Resumen, Mapa horario, Lima vs. Provincia y Red y calidad.
+  - O5  Tablas dinámicas: eliminar y duplicar una a una; configuración conservada al navegar.
+  - O6  Aviso y detalle de días con baja cobertura.
+  Nuevo
+  - Conclusiones automáticas, día de semana x franja, promedio por día y oficina, detalle por
+    grupo de producto y punto de atención, tickets con venta, ficha de oficina y grupos por perfil horario.
+  - Diseño ejecutivo, atajos de filtro, filtros dependientes y adicionales, vistas rápidas.
+  Escenarios de horario (nuevo)
+  - Sección para simular otro horario (apertura/cierre L–V y sábado), aplicarlo a todas las oficinas,
+    a las N con menos ventas en esas horas o a oficinas elegidas, y ver las ventas que se dejarían de atender.
+  - Ranking de oficinas de menor a mayor, apertura por cualquier campo, tabla dinámica y comparación de escenarios guardados.
+  - Horario oficial de referencia: L–V 9:00–18:00 y sábado 9:00–13:00.
+
+  Ajustes posteriores
+  - Al cambiar de sección se conserva lo elegido en los controles de cada una.
+  - Cabecera: «Estrategia de canales · Ventas por hora».
+  - Partición horaria en el menú lateral: horas enteras (por defecto) o medias horas; la dimensión «Media hora» también está en las tablas dinámicas.
+  - Perfil por oficina: «Equilibrada» cuando la diferencia entre sus tramos es menor al umbral.
+
+  Decisiones técnicas
+  - Se mantiene Python + Streamlit. La base se guarda preparada en .cache para abrir más rápido.
+    No se añadió DuckDB ni componentes de tablas dinámicas de terceros: pandas responde bien
+    con este volumen y el explorador propio calcula la cobertura y los totales correctamente.

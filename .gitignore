@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+# El CSV completo no se sube; en el repo va solo datos/ventas.parquet (compacto, columnas necesarias, códigos numéricos)
+/VENTAS_HORA.csv
+*.zip
+*.pdf
+.env
